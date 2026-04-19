@@ -1,0 +1,17 @@
+class Solution:
+    def isPalindrome(self, s: str) -> bool:
+        filtered_s = "".join([c for c in s if c.isalnum()])
+
+        l, r = 0, len(filtered_s) - 1
+
+        while l <= r:
+            if filtered_s[l].isnumeric():
+                if filtered_s[l] != filtered_s[r]:
+                    return False
+            else: #is alpha
+                if not filtered_s[r].isalpha() or filtered_s[l].lower() != filtered_s[r].lower():
+                    return False
+            l += 1
+            r -= 1
+        
+        return True
